@@ -122,7 +122,7 @@ print("\n--- SENTINEL MEDIA DATABASE ---")
 
 for table in ["media_assets", "extracted_artifacts"]:
 
-    cursor.execute(f"PRAGMA table_info({table})")
+    cursor.execute("SELECT * FROM pragma_table_info(?)", (table,))
 
     columns = cursor.fetchall()
 
