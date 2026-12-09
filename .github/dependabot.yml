@@ -1,0 +1,15 @@
+# Keeps pinned GitHub Actions (including the shared security engine) up to date.
+# When the project gains real dependencies, add their ecosystems here, e.g.:
+#   - package-ecosystem: uv      (Python, uv.lock)
+#   - package-ecosystem: swift   (Swift Package Manager)
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7 # wait a week before adopting a new release (supply-chain safety)
+    groups:
+      github-actions:
+        patterns: ["*"]
